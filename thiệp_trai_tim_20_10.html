@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thiệp 20/10 — Các bông hồng 10A1 🌹</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --accent:#ff6b81;
+      --accent-2:#ff9db1;
+      --text:#fff;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:'Poppins',sans-serif;
+      background: radial-gradient(circle at 10% 10%, #111827 0%, var(--bg) 40%);
+      color:var(--text);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      height:100vh;
+      overflow:hidden;
+      flex-direction:column;
+      text-align:center;
+    }
+
+    h1{
+      font-size:clamp(22px, 6vw, 38px);
+      margin-bottom:8px;
+      color:#ffb6c1;
+    }
+    p{
+      font-size:clamp(14px, 4vw, 18px);
+      opacity:0.9;
+      margin-bottom:12px;
+    }
+    .heart{
+      position:relative;
+      width:140px;
+      height:125px;
+      background:var(--accent);
+      transform:rotate(-45deg);
+      animation:beat 1.2s infinite ease-in-out;
+      box-shadow:0 0 25px rgba(255,107,129,0.5);
+      margin-top:18px;
+    }
+    .heart:before, .heart:after{
+      content:'';
+      position:absolute;
+      width:140px;
+      height:125px;
+      background:var(--accent);
+      border-radius:50%;
+    }
+    .heart:before{top:-70px;left:0;}
+    .heart:after{left:70px;top:0;}
+
+    @keyframes beat{
+      0%{transform:scale(1) rotate(-45deg);}
+      25%{transform:scale(1.1) rotate(-45deg);}
+      50%{transform:scale(1) rotate(-45deg);}
+      75%{transform:scale(1.05) rotate(-45deg);}
+      100%{transform:scale(1) rotate(-45deg);}
+    }
+
+    /* Floating hearts */
+    .float-heart{
+      position:absolute;
+      width:20px;
+      height:18px;
+      background:var(--accent-2);
+      transform:rotate(-45deg);
+      opacity:0.7;
+      border-radius:2px;
+      animation: float 5s ease-in-out infinite;
+    }
+    .float-heart:before, .float-heart:after{
+      content:'';
+      position:absolute;
+      width:20px;
+      height:18px;
+      background:var(--accent-2);
+      border-radius:50%;
+    }
+    .float-heart:before{top:-10px;left:0;}
+    .float-heart:after{left:10px;top:0;}
+
+    @keyframes float{
+      0%{transform:translateY(0) scale(1) rotate(-45deg);opacity:0.8;}
+      50%{transform:translateY(-60px) scale(1.2) rotate(-45deg);opacity:1;}
+      100%{transform:translateY(-120px) scale(0.8) rotate(-45deg);opacity:0;}
+    }
+
+    .footer{
+      position:absolute;
+      bottom:18px;
+      font-size:12px;
+      opacity:0.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="content">
+    <h1>💖 Chúc các cậu 20/10 vui vẻ và hạnh phúc nhaa 💖</h1>
+    <p>Gửi đến: <strong>Các bông hồng 10A1 🌹</strong></p>
+  </div>
+
+  <div class="heart" id="heart"></div>
+
+  <div class="footer">(Nhấn trái tim để tạo mưa tim nhỏ 💕)</div>
+
+  <audio autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7a8f5b0ce7.mp3?filename=chill-lofi-112191.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const heart=document.getElementById('heart');
+
+    function rand(min,max){return Math.random()*(max-min)+min}
+
+    function createMiniHeart(){
+      const h=document.createElement('div');
+      h.classList.add('float-heart');
+      document.body.appendChild(h);
+      h.style.left=rand(10,window.innerWidth-30)+'px';
+      h.style.bottom='0px';
+      h.style.animationDuration=rand(3,6)+'s';
+      h.style.background=`hsl(${rand(340,360)},80%,70%)`;
+      setTimeout(()=>h.remove(),6000);
+    }
+
+    heart.addEventListener('click',()=>{
+      for(let i=0;i<15;i++){
+        setTimeout(createMiniHeart,i*120);
+      }
+    });
+  </script>
+</body>
+</html>
